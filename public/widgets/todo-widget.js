@@ -218,20 +218,20 @@ class TodoWidget extends HTMLElement {
             <span class="badge">Widget</span>
             <h3>${title}</h3>
           </div>
-          <span class="stats">${completedCount}/${this.todos.length} klara</span>
+          <span class="stats">${completedCount}/${this.todos.length} done</span>
         </div>
         <form>
-          <input type="text" placeholder="Lägg till uppgift..." />
-          <button type="submit">Lägg till</button>
+          <input type="text" placeholder="Add task..." />
+          <button type="submit">Add</button>
         </form>
         ${this.todos.length === 0
-          ? '<div class="empty">Inga uppgifter ännu</div>'
+          ? '<div class="empty">No tasks yet</div>'
           : `<ul class="todo-list">
               ${this.todos.map(todo => `
                 <li class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
                   <input type="checkbox" class="checkbox" ${todo.completed ? 'checked' : ''} />
                   <span class="todo-text">${todo.text}</span>
-                  <button class="delete-btn">Ta bort</button>
+                  <button class="delete-btn">Delete</button>
                 </li>
               `).join('')}
             </ul>`

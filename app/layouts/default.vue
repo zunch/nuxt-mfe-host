@@ -3,11 +3,11 @@
     <header class="header">
       <div class="header-content">
         <h1>Nuxt MFE Host</h1>
-        <p>Micro Frontend Demo med Web Components</p>
+        <p>Micro Frontend Demo with Web Components</p>
       </div>
       <nav class="nav">
         <NuxtLink to="/">Demo</NuxtLink>
-        <NuxtLink to="/dynamic">Dynamisk</NuxtLink>
+        <NuxtLink to="/dynamic">Dynamic</NuxtLink>
       </nav>
     </header>
     <main class="main">

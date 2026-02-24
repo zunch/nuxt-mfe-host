@@ -1,6 +1,6 @@
 import type { MfeConfig, MfeRegistry, MfeLoadState } from '~/types/mfe'
 
-const registry: MfeRegistry = {}
+const registry = reactive<MfeRegistry>({})
 const loadedScripts = new Set<string>()
 const loadingPromises = new Map<string, Promise<void>>()
 

@@ -13,14 +13,18 @@ class EventLogger extends HTMLElement {
   }
 
   setupEventListeners() {
-    // Listen to all MFE events
+    // Listen to MFE events via CustomEvent only (avoid double-firing)
     const eventTypes = [
       'counter-changed',
       'todos-changed',
       'reset-counters',
       'set-count',
       'add-todo',
-      'clear-todos'
+      'clear-todos',
+      'clear-calculator',
+      'calculator-result',
+      'chart-randomize',
+      'chart-updated'
     ]
 
     eventTypes.forEach(eventType => {
@@ -28,15 +32,6 @@ class EventLogger extends HTMLElement {
         this.logEvent(eventType, e.detail)
       })
     })
-
-    // Also listen directly on event bus if available
-    if (window.mfeEventBus) {
-      eventTypes.forEach(eventType => {
-        window.mfeEventBus.on(eventType, (payload) => {
-          this.logEvent(eventType, payload)
-        })
-      })
-    }
   }
 
   logEvent(type, payload) {
@@ -166,11 +161,11 @@ class EventLogger extends HTMLElement {
             <span class="badge">Live</span>
             <h3>Event Logger</h3>
           </div>
-          <button class="clear-btn">Rensa</button>
+          <button class="clear-btn">Clear</button>
         </div>
         <div class="events">
           ${this.events.length === 0
-            ? '<div class="empty">Väntar på events...</div>'
+            ? '<div class="empty">Waiting for events...</div>'
             : this.events.map(event => `
                 <div class="event">
                   <div class="event-header">

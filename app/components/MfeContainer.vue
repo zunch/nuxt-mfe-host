@@ -48,7 +48,7 @@ function setupIntersectionObserver() {
 
   const observer = new IntersectionObserver(
     (entries) => {
-      if (entries[0].isIntersectable || entries[0].intersectionRatio > 0) {
+      if (entries[0] && (entries[0].isIntersecting || entries[0].intersectionRatio > 0)) {
         isVisible.value = true
         observer.disconnect()
         loadAndMount()
@@ -98,7 +98,7 @@ watch(
     <div v-if="state === 'loading'" class="mfe-loading">
       <slot name="loading">
         <div class="mfe-spinner" />
-        <span>Laddar {{ name }}...</span>
+        <span>Loading {{ name }}...</span>
       </slot>
     </div>
 
@@ -106,10 +106,10 @@ watch(
       <slot name="error" :error="error">
         <div class="mfe-error-content">
           <span class="mfe-error-icon">⚠️</span>
-          <p>Kunde inte ladda {{ name }}</p>
+          <p>Failed to load {{ name }}</p>
           <p class="mfe-error-message">{{ error?.message }}</p>
           <button class="mfe-retry-btn" @click="loadAndMount">
-            Försök igen
+            Retry
           </button>
         </div>
       </slot>

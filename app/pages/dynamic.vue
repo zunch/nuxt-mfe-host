@@ -59,19 +59,19 @@ function clearContainer() {
 <template>
   <div class="dynamic-page">
     <section class="section">
-      <h2>Dynamisk widget-hantering</h2>
+      <h2>Dynamic Widget Management</h2>
       <p>
-        Här kan du registrera nya widgets och ladda dem dynamiskt.
-        Alla Web Components som följer standarden fungerar, oavsett ramverk.
+        Here you can register new widgets and load them dynamically.
+        Any Web Components that follow the standard will work, regardless of framework.
       </p>
     </section>
 
     <div class="columns">
       <section class="section">
-        <h3>Registrera ny widget</h3>
+        <h3>Register New Widget</h3>
         <form class="register-form" @submit.prevent="registerNewWidget">
           <div class="form-group">
-            <label for="name">Namn</label>
+            <label for="name">Name</label>
             <input
               id="name"
               v-model="newWidget.name"
@@ -81,7 +81,7 @@ function clearContainer() {
             />
           </div>
           <div class="form-group">
-            <label for="url">URL till script</label>
+            <label for="url">Script URL</label>
             <input
               id="url"
               v-model="newWidget.url"
@@ -91,7 +91,7 @@ function clearContainer() {
             />
           </div>
           <div class="form-group">
-            <label for="tagName">Custom element tag (valfri)</label>
+            <label for="tagName">Custom element tag (optional)</label>
             <input
               id="tagName"
               v-model="newWidget.tagName"
@@ -100,29 +100,29 @@ function clearContainer() {
             />
           </div>
           <button type="submit" class="btn btn-register">
-            Registrera
+            Register
           </button>
         </form>
       </section>
 
       <section class="section">
-        <h3>Registrerade widgets</h3>
+        <h3>Registered Widgets</h3>
         <ul class="widget-list">
           <li v-for="widget in registeredWidgets" :key="widget" class="widget-item">
             {{ widget }}
           </li>
         </ul>
         <p v-if="registeredWidgets.length === 0" class="empty-text">
-          Inga widgets registrerade ännu
+          No widgets registered yet
         </p>
       </section>
     </div>
 
     <section class="section">
-      <h3>Ladda widget</h3>
+      <h3>Load Widget</h3>
       <div class="load-controls">
         <select v-model="selectedWidget" class="widget-select">
-          <option value="">Välj widget...</option>
+          <option value="">Select widget...</option>
           <option v-for="widget in registeredWidgets" :key="widget" :value="widget">
             {{ widget }}
           </option>
@@ -132,10 +132,10 @@ function clearContainer() {
           :disabled="!selectedWidget || isLoading"
           @click="loadSelectedWidget"
         >
-          {{ isLoading ? 'Laddar...' : 'Ladda & montera' }}
+          {{ isLoading ? 'Loading...' : 'Load & Mount' }}
         </button>
         <button class="btn btn-clear" @click="clearContainer">
-          Rensa
+          Clear
         </button>
       </div>
       <p v-if="loadError" class="error-text">
@@ -144,10 +144,10 @@ function clearContainer() {
     </section>
 
     <section class="section">
-      <h3>Monterade widgets</h3>
+      <h3>Mounted Widgets</h3>
       <div ref="containerRef" class="widget-container">
         <p v-if="mountedElements.length === 0" class="empty-text">
-          Inga widgets monterade. Välj en widget ovan och klicka "Ladda & montera".
+          No widgets mounted. Select a widget above and click "Load & Mount".
         </p>
       </div>
     </section>
